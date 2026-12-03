@@ -1,0 +1,62 @@
+identity:
+  name: list_comments
+  author: zernio
+  label:
+    en_US: List Comments
+    zh_Hans: 列出评论
+description:
+  human:
+    en_US: Read the comments on one post.
+    zh_Hans: 读取某个帖子的评论。
+  llm: Read the comments on one post, or the replies to one comment. Needs the post id and accountId from List Commented Posts (or a Zernio post ID).
+parameters:
+  - name: post_id
+    type: string
+    required: true
+    label:
+      en_US: Post ID
+      zh_Hans: 帖子 ID
+    human_description:
+      en_US: Zernio post ID or the platform's post ID.
+      zh_Hans: Zernio 帖子 ID 或平台帖子 ID。
+    llm_description: The post id from List Commented Posts, or a Zernio post ID.
+    form: llm
+  - name: account_id
+    type: string
+    required: true
+    label:
+      en_US: Account ID
+      zh_Hans: 账号 ID
+    human_description:
+      en_US: The Zernio account ID that owns the post.
+      zh_Hans: 拥有该帖子的 Zernio 账号 ID。
+    llm_description: The Zernio accountId that owns the post.
+    form: llm
+  - name: comment_id
+    type: string
+    required: false
+    label:
+      en_US: Comment ID
+      zh_Hans: 评论 ID
+    human_description:
+      en_US: Optional comment ID to read its replies instead (Facebook, Instagram, Reddit, TikTok).
+      zh_Hans: 可选，读取该评论的回复（Facebook、Instagram、Reddit、TikTok）。
+    llm_description: Optional comment id to return the replies to that comment instead of the post's top-level comments (Facebook, Instagram, Reddit, TikTok).
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 25
+    min: 1
+    max: 100
+    label:
+      en_US: Limit
+      zh_Hans: 数量
+    human_description:
+      en_US: Number of comments to return (1-100).
+      zh_Hans: 返回的评论数量（1-100）。
+    llm_description: Number of comments to return, 1 to 100. Default 25.
+    form: llm
+extra:
+  python:
+    source: tools/list_comments.py

@@ -1,0 +1,62 @@
+identity:
+  name: list_commented_posts
+  author: zernio
+  label:
+    en_US: List Commented Posts
+    zh_Hans: 列出有评论的帖子
+description:
+  human:
+    en_US: List recent posts with their comment counts across connected accounts.
+    zh_Hans: 列出已连接账号中最近的帖子及其评论数。
+  llm: List recent posts with comment counts across all connected accounts (Facebook, Instagram, X, Bluesky, Threads, YouTube, LinkedIn, Reddit, TikTok and more). Each item has the post id, platform and accountId to use with List Comments and Reply to Comment. The feed can lag new comments by up to 10 minutes.
+parameters:
+  - name: platform
+    type: string
+    required: false
+    label:
+      en_US: Platform
+      zh_Hans: 平台
+    human_description:
+      en_US: Optional platform, e.g. instagram, youtube.
+      zh_Hans: 可选的平台，例如 instagram、youtube。
+    llm_description: Optional single platform filter, e.g. instagram, facebook, youtube, linkedin.
+    form: llm
+  - name: account_id
+    type: string
+    required: false
+    label:
+      en_US: Account ID
+      zh_Hans: 账号 ID
+    human_description:
+      en_US: Optional Zernio account ID.
+      zh_Hans: 可选的 Zernio 账号 ID。
+    llm_description: Optional Zernio account ID.
+    form: llm
+  - name: min_comments
+    type: number
+    required: false
+    label:
+      en_US: Minimum comments
+      zh_Hans: 最少评论数
+    human_description:
+      en_US: Only posts with at least this many comments.
+      zh_Hans: 只显示评论数不少于该值的帖子。
+    llm_description: Optional. Only posts with at least this many comments.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 20
+    min: 1
+    max: 100
+    label:
+      en_US: Limit
+      zh_Hans: 数量
+    human_description:
+      en_US: Number of posts to return (1-100).
+      zh_Hans: 返回的帖子数量（1-100）。
+    llm_description: Number of posts to return, 1 to 100. Default 20.
+    form: llm
+extra:
+  python:
+    source: tools/list_commented_posts.py

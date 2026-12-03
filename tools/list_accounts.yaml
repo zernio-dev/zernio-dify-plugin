@@ -1,0 +1,57 @@
+identity:
+  name: list_accounts
+  author: zernio
+  label:
+    en_US: List Accounts
+    zh_Hans: 列出账号
+description:
+  human:
+    en_US: List the social, messaging and ads accounts connected to Zernio, with the account IDs needed to post or reply.
+    zh_Hans: 列出连接到 Zernio 的社交、消息和广告账号，以及发帖或回复所需的账号 ID。
+  llm: List the accounts connected to Zernio (Instagram, TikTok, X, LinkedIn, Facebook, YouTube, Threads, Bluesky, Pinterest, Reddit, WhatsApp, Telegram, ad accounts and more). Returns each account's _id, platform, username and profile. Call this first to get the accountId values that Create Post, Send Message and Reply to Comment need.
+parameters:
+  - name: platform
+    type: string
+    required: false
+    label:
+      en_US: Platform
+      zh_Hans: 平台
+    human_description:
+      en_US: Optional platform filter, e.g. instagram, twitter, linkedin. Comma-separate several.
+      zh_Hans: 可选的平台筛选，例如 instagram、twitter、linkedin，多个用逗号分隔。
+    llm_description: Optional platform filter. One platform or a comma-separated list, e.g. instagram or instagram,twitter,linkedin. X is called twitter.
+    form: llm
+  - name: profile_id
+    type: string
+    required: false
+    label:
+      en_US: Profile ID
+      zh_Hans: Profile ID
+    human_description:
+      en_US: Optional Zernio profile ID to list only its accounts.
+      zh_Hans: 可选，只列出该 Zernio profile 下的账号。
+    llm_description: Optional Zernio profile ID (24-character hex) to list only the accounts of that profile.
+    form: llm
+  - name: status
+    type: select
+    required: false
+    label:
+      en_US: Status
+      zh_Hans: 状态
+    human_description:
+      en_US: Only connected accounts, or only accounts that need reconnecting.
+      zh_Hans: 只显示已连接的账号，或只显示需要重新连接的账号。
+    llm_description: Optional. connected returns healthy accounts; disconnected returns accounts that need reconnecting.
+    form: llm
+    options:
+      - value: connected
+        label:
+          en_US: Connected
+          zh_Hans: 已连接
+      - value: disconnected
+        label:
+          en_US: Needs reconnection
+          zh_Hans: 需要重新连接
+extra:
+  python:
+    source: tools/list_accounts.py

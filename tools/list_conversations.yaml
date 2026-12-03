@@ -1,0 +1,63 @@
+identity:
+  name: list_conversations
+  author: zernio
+  label:
+    en_US: List Inbox Conversations
+    zh_Hans: 列出收件箱会话
+description:
+  human:
+    en_US: List direct message conversations from Instagram, Facebook, X, WhatsApp, Telegram, Bluesky, Reddit and more in one inbox.
+    zh_Hans: 在一个收件箱中列出 Instagram、Facebook、X、WhatsApp、Telegram、Bluesky、Reddit 等平台的私信会话。
+  llm: List direct message conversations across all connected messaging accounts (Facebook, Instagram, X, Bluesky, Reddit, Telegram, WhatsApp, iMessage, SMS, LINE and more), most recently updated first. Each conversation has an id, platform, accountId and participant. Use the id and accountId with List Messages and Send Message.
+parameters:
+  - name: platform
+    type: string
+    required: false
+    label:
+      en_US: Platform
+      zh_Hans: 平台
+    human_description:
+      en_US: Optional platform, e.g. instagram, whatsapp, telegram.
+      zh_Hans: 可选的平台，例如 instagram、whatsapp、telegram。
+    llm_description: Optional single platform filter, e.g. instagram, facebook, twitter, whatsapp, telegram.
+    form: llm
+  - name: account_id
+    type: string
+    required: false
+    label:
+      en_US: Account ID
+      zh_Hans: 账号 ID
+    human_description:
+      en_US: Optional Zernio account ID.
+      zh_Hans: 可选的 Zernio 账号 ID。
+    llm_description: Optional Zernio account ID to list only that account's conversations.
+    form: llm
+  - name: unread_only
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Unread only
+      zh_Hans: 仅未读
+    human_description:
+      en_US: Only conversations with unread incoming messages.
+      zh_Hans: 只显示有未读消息的会话。
+    llm_description: When true, returns only conversations with at least one unread incoming message.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 20
+    min: 1
+    max: 100
+    label:
+      en_US: Limit
+      zh_Hans: 数量
+    human_description:
+      en_US: Number of conversations to return (1-100).
+      zh_Hans: 返回的会话数量（1-100）。
+    llm_description: Number of conversations to return, 1 to 100. Default 20.
+    form: llm
+extra:
+  python:
+    source: tools/list_conversations.py

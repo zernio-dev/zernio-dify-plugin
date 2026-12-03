@@ -1,0 +1,42 @@
+identity:
+  author: zernio
+  name: zernio
+  label:
+    en_US: Zernio
+    zh_Hans: Zernio
+  description:
+    en_US: Zernio is a unified API for AI agents covering social posting on 15+ platforms, inbox (DMs and comments), WhatsApp, ads on 10+ ad platforms and a Conversions API.
+    zh_Hans: Zernio 是面向 AI 智能体的统一 API，覆盖 15+ 社交平台发帖、收件箱（私信和评论）、WhatsApp、10+ 广告平台以及转化 API。
+  icon: icon.png
+  icon_dark: icon.png
+  tags:
+    - social
+    - business
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Zernio API Key
+      zh_Hans: Zernio API 密钥
+    placeholder:
+      en_US: Paste your Zernio API key
+      zh_Hans: 粘贴你的 Zernio API 密钥
+    help:
+      en_US: Create an API key in the Zernio dashboard under Settings > API Keys.
+      zh_Hans: 在 Zernio 控制台的 Settings > API Keys 中创建 API 密钥。
+    url: https://zernio.com/dashboard/api-keys
+tools:
+  - tools/list_accounts.yaml
+  - tools/create_post.yaml
+  - tools/list_posts.yaml
+  - tools/get_analytics.yaml
+  - tools/list_conversations.yaml
+  - tools/list_messages.yaml
+  - tools/send_message.yaml
+  - tools/list_commented_posts.yaml
+  - tools/list_comments.yaml
+  - tools/reply_to_comment.yaml
+extra:
+  python:
+    source: provider/zernio.py

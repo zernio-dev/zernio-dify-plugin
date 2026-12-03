@@ -1,0 +1,114 @@
+identity:
+  name: list_posts
+  author: zernio
+  label:
+    en_US: List Posts
+    zh_Hans: 列出帖子
+description:
+  human:
+    en_US: List posts created in Zernio, filtered by status, platform, account or date.
+    zh_Hans: 列出在 Zernio 中创建的帖子，可按状态、平台、账号或日期筛选。
+  llm: List posts created through Zernio (drafts, scheduled, published, failed and more), newest scheduled first. Filter by status, platform, account, date range or text. Returns each post's _id, content, status, scheduled time and per-platform results.
+parameters:
+  - name: status
+    type: select
+    required: false
+    label:
+      en_US: Status
+      zh_Hans: 状态
+    human_description:
+      en_US: Only posts with this status.
+      zh_Hans: 只显示此状态的帖子。
+    llm_description: Optional post status filter.
+    form: llm
+    options:
+      - value: draft
+        label:
+          en_US: Draft
+      - value: scheduled
+        label:
+          en_US: Scheduled
+      - value: published
+        label:
+          en_US: Published
+      - value: failed
+        label:
+          en_US: Failed
+      - value: partial
+        label:
+          en_US: Partially published
+      - value: pending_approval
+        label:
+          en_US: Pending approval
+  - name: platform
+    type: string
+    required: false
+    label:
+      en_US: Platform
+      zh_Hans: 平台
+    human_description:
+      en_US: Optional platform or comma-separated platforms, e.g. instagram,linkedin.
+      zh_Hans: 可选的平台，多个用逗号分隔，例如 instagram,linkedin。
+    llm_description: Optional platform filter, one platform or a comma-separated list (e.g. instagram,twitter).
+    form: llm
+  - name: account_id
+    type: string
+    required: false
+    label:
+      en_US: Account ID
+      zh_Hans: 账号 ID
+    human_description:
+      en_US: Optional Zernio account ID.
+      zh_Hans: 可选的 Zernio 账号 ID。
+    llm_description: Optional Zernio account ID to list only posts published through that account.
+    form: llm
+  - name: from_date
+    type: string
+    required: false
+    label:
+      en_US: From date
+      zh_Hans: 开始日期
+    human_description:
+      en_US: Optional start date (YYYY-MM-DD).
+      zh_Hans: 可选的开始日期（YYYY-MM-DD）。
+    llm_description: Optional inclusive start date, YYYY-MM-DD.
+    form: llm
+  - name: to_date
+    type: string
+    required: false
+    label:
+      en_US: To date
+      zh_Hans: 结束日期
+    human_description:
+      en_US: Optional end date (YYYY-MM-DD).
+      zh_Hans: 可选的结束日期（YYYY-MM-DD）。
+    llm_description: Optional inclusive end date, YYYY-MM-DD.
+    form: llm
+  - name: search
+    type: string
+    required: false
+    label:
+      en_US: Search
+      zh_Hans: 搜索
+    human_description:
+      en_US: Optional text to search for in post content.
+      zh_Hans: 可选，在帖子内容中搜索的文字。
+    llm_description: Optional text to search for in post content.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 20
+    min: 1
+    max: 100
+    label:
+      en_US: Limit
+      zh_Hans: 数量
+    human_description:
+      en_US: Number of posts to return (1-100).
+      zh_Hans: 返回的帖子数量（1-100）。
+    llm_description: Number of posts to return, 1 to 100. Default 20.
+    form: llm
+extra:
+  python:
+    source: tools/list_posts.py

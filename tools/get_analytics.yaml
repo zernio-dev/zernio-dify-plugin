@@ -1,0 +1,121 @@
+identity:
+  name: get_analytics
+  author: zernio
+  label:
+    en_US: Get Post Analytics
+    zh_Hans: 获取帖子数据
+description:
+  human:
+    en_US: Get impressions, reach, likes, comments, shares, views and engagement for posts or a single post.
+    zh_Hans: 获取帖子或单个帖子的曝光、触达、点赞、评论、分享、播放和互动数据。
+  llm: Get post analytics (impressions, reach, likes, comments, shares, saves, clicks, views, engagement rate) across connected accounts, or for one post. Filter by platform, account and date range and sort by a metric. Includes an overview with post totals.
+parameters:
+  - name: post_id
+    type: string
+    required: false
+    label:
+      en_US: Post ID
+      zh_Hans: 帖子 ID
+    human_description:
+      en_US: Optional Zernio post ID or the platform's own post ID, for one post.
+      zh_Hans: 可选，Zernio 帖子 ID 或平台原生帖子 ID，用于查询单个帖子。
+    llm_description: Optional. A Zernio post ID or the platform's native post ID, to return analytics for a single post.
+    form: llm
+  - name: platform
+    type: string
+    required: false
+    label:
+      en_US: Platform
+      zh_Hans: 平台
+    human_description:
+      en_US: Optional platform or comma-separated platforms.
+      zh_Hans: 可选的平台，多个用逗号分隔。
+    llm_description: Optional platform filter, one platform or a comma-separated list (e.g. instagram,tiktok).
+    form: llm
+  - name: account_id
+    type: string
+    required: false
+    label:
+      en_US: Account ID
+      zh_Hans: 账号 ID
+    human_description:
+      en_US: Optional Zernio account ID.
+      zh_Hans: 可选的 Zernio 账号 ID。
+    llm_description: Optional Zernio account ID.
+    form: llm
+  - name: from_date
+    type: string
+    required: false
+    label:
+      en_US: From date
+      zh_Hans: 开始日期
+    human_description:
+      en_US: Optional start date (YYYY-MM-DD). Defaults to 90 days ago.
+      zh_Hans: 可选的开始日期（YYYY-MM-DD），默认 90 天前。
+    llm_description: Optional inclusive start date, YYYY-MM-DD. Defaults to 90 days ago; the range can be at most 366 days.
+    form: llm
+  - name: to_date
+    type: string
+    required: false
+    label:
+      en_US: To date
+      zh_Hans: 结束日期
+    human_description:
+      en_US: Optional end date (YYYY-MM-DD). Defaults to today.
+      zh_Hans: 可选的结束日期（YYYY-MM-DD），默认今天。
+    llm_description: Optional inclusive end date, YYYY-MM-DD. Defaults to today.
+    form: llm
+  - name: sort_by
+    type: select
+    required: false
+    default: date
+    label:
+      en_US: Sort by
+      zh_Hans: 排序
+    human_description:
+      en_US: Sort posts by date or by a metric (highest first).
+      zh_Hans: 按日期或某项指标排序（从高到低）。
+    llm_description: Sort posts by date or by a metric, highest first.
+    form: llm
+    options:
+      - value: date
+        label:
+          en_US: Date
+      - value: engagement
+        label:
+          en_US: Engagement
+      - value: impressions
+        label:
+          en_US: Impressions
+      - value: reach
+        label:
+          en_US: Reach
+      - value: likes
+        label:
+          en_US: Likes
+      - value: comments
+        label:
+          en_US: Comments
+      - value: shares
+        label:
+          en_US: Shares
+      - value: views
+        label:
+          en_US: Views
+  - name: limit
+    type: number
+    required: false
+    default: 20
+    min: 1
+    max: 100
+    label:
+      en_US: Limit
+      zh_Hans: 数量
+    human_description:
+      en_US: Number of posts to return (1-100).
+      zh_Hans: 返回的帖子数量（1-100）。
+    llm_description: Number of posts to return, 1 to 100. Default 20.
+    form: llm
+extra:
+  python:
+    source: tools/get_analytics.py

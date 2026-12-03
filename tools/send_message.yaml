@@ -1,0 +1,59 @@
+identity:
+  name: send_message
+  author: zernio
+  label:
+    en_US: Send Message
+    zh_Hans: 发送消息
+description:
+  human:
+    en_US: Reply in an inbox conversation (Instagram, Facebook, X, WhatsApp, Telegram and more).
+    zh_Hans: 在收件箱会话中回复（Instagram、Facebook、X、WhatsApp、Telegram 等）。
+  llm: Send a direct message reply in an existing conversation. Needs the conversation id and its accountId from List Inbox Conversations. This sends a real message to a real person.
+parameters:
+  - name: conversation_id
+    type: string
+    required: true
+    label:
+      en_US: Conversation ID
+      zh_Hans: 会话 ID
+    human_description:
+      en_US: The conversation id from List Inbox Conversations.
+      zh_Hans: 来自"列出收件箱会话"的会话 id。
+    llm_description: The conversation id exactly as returned by List Inbox Conversations.
+    form: llm
+  - name: account_id
+    type: string
+    required: true
+    label:
+      en_US: Account ID
+      zh_Hans: 账号 ID
+    human_description:
+      en_US: The accountId of the conversation.
+      zh_Hans: 会话所属的 accountId。
+    llm_description: The accountId of the conversation, as returned by List Inbox Conversations.
+    form: llm
+  - name: message
+    type: string
+    required: true
+    label:
+      en_US: Message
+      zh_Hans: 消息
+    human_description:
+      en_US: The text to send.
+      zh_Hans: 要发送的文字。
+    llm_description: The message text to send.
+    form: llm
+  - name: attachment_url
+    type: string
+    required: false
+    label:
+      en_US: Attachment URL
+      zh_Hans: 附件 URL
+    human_description:
+      en_US: Optional public HTTPS URL of an image, video, audio or file to send.
+      zh_Hans: 可选，要发送的图片、视频、音频或文件的公开 HTTPS URL。
+    llm_description: Optional publicly reachable HTTPS URL of an image, video, audio file or document to send with the message.
+    form: llm
+extra:
+  python:
+    source: tools/send_message.py

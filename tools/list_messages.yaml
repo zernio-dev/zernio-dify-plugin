@@ -1,0 +1,51 @@
+identity:
+  name: list_messages
+  author: zernio
+  label:
+    en_US: List Messages
+    zh_Hans: 列出消息
+description:
+  human:
+    en_US: Read the latest messages of one inbox conversation.
+    zh_Hans: 读取某个收件箱会话的最新消息。
+  llm: Read the messages of one direct message conversation, newest first. Use the conversation id from List Inbox Conversations.
+parameters:
+  - name: conversation_id
+    type: string
+    required: true
+    label:
+      en_US: Conversation ID
+      zh_Hans: 会话 ID
+    human_description:
+      en_US: The conversation id from List Inbox Conversations.
+      zh_Hans: 来自"列出收件箱会话"的会话 id。
+    llm_description: The conversation id exactly as returned by List Inbox Conversations.
+    form: llm
+  - name: account_id
+    type: string
+    required: false
+    label:
+      en_US: Account ID
+      zh_Hans: 账号 ID
+    human_description:
+      en_US: Optional account ID of the conversation.
+      zh_Hans: 可选，会话所属的账号 ID。
+    llm_description: Optional accountId of the conversation. Usually not needed; pass it if the call asks for it.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 20
+    min: 1
+    max: 100
+    label:
+      en_US: Limit
+      zh_Hans: 数量
+    human_description:
+      en_US: Number of messages to return (1-100).
+      zh_Hans: 返回的消息数量（1-100）。
+    llm_description: Number of most recent messages to return, 1 to 100. Default 20.
+    form: llm
+extra:
+  python:
+    source: tools/list_messages.py

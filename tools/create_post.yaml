@@ -1,0 +1,121 @@
+identity:
+  name: create_post
+  author: zernio
+  label:
+    en_US: Create Post
+    zh_Hans: 创建帖子
+description:
+  human:
+    en_US: Publish now, schedule, queue or save as a draft a post to one or more connected social accounts.
+    zh_Hans: 向一个或多个已连接的社交账号立即发布、定时发布、加入队列或保存为草稿。
+  llm: Create a social media post in Zernio and publish it now, schedule it for a date, add it to the profile queue, or save it as a draft. Target accounts by their Zernio account IDs (get them from List Accounts). Media must be public HTTPS URLs. Returns the created post with its _id and status.
+parameters:
+  - name: content
+    type: string
+    required: false
+    label:
+      en_US: Content
+      zh_Hans: 内容
+    human_description:
+      en_US: The post text (caption). Optional when media is attached.
+      zh_Hans: 帖子正文（文案）。附带媒体时可留空。
+    llm_description: The post text or caption. Include hashtags in the text itself. Optional only when media_urls is set.
+    form: llm
+  - name: account_ids
+    type: string
+    required: false
+    label:
+      en_US: Account IDs
+      zh_Hans: 账号 ID
+    human_description:
+      en_US: Comma-separated Zernio account IDs to post to (from List Accounts). Required unless saving a draft.
+      zh_Hans: 要发布到的 Zernio 账号 ID，逗号分隔（来自"列出账号"）。保存草稿时可留空。
+    llm_description: Comma-separated Zernio account IDs (the _id values from List Accounts) to post to. The platform of each account is looked up automatically. Required unless mode is draft.
+    form: llm
+  - name: mode
+    type: select
+    required: true
+    default: draft
+    label:
+      en_US: Mode
+      zh_Hans: 模式
+    human_description:
+      en_US: Publish now, schedule for a date, add to the next queue slot, or save as a draft.
+      zh_Hans: 立即发布、定时发布、加入下一个队列时段或保存为草稿。
+    llm_description: "How to handle the post: now publishes immediately, schedule publishes at scheduled_for, queue takes the profile's next free queue slot, draft only saves it."
+    form: llm
+    options:
+      - value: draft
+        label:
+          en_US: Save as draft
+          zh_Hans: 保存为草稿
+      - value: now
+        label:
+          en_US: Publish now
+          zh_Hans: 立即发布
+      - value: schedule
+        label:
+          en_US: Schedule
+          zh_Hans: 定时发布
+      - value: queue
+        label:
+          en_US: Add to queue
+          zh_Hans: 加入队列
+  - name: scheduled_for
+    type: string
+    required: false
+    label:
+      en_US: Scheduled for
+      zh_Hans: 计划时间
+    human_description:
+      en_US: ISO 8601 date and time, e.g. 2026-12-31T18:00:00Z. Required when mode is Schedule.
+      zh_Hans: ISO 8601 日期时间，例如 2026-12-31T18:00:00Z。定时发布时必填。
+    llm_description: ISO 8601 date-time to publish at, e.g. 2026-12-31T18:00:00Z. Required when mode is schedule. Without Z or an offset it is read in the timezone parameter.
+    form: llm
+  - name: timezone
+    type: string
+    required: false
+    label:
+      en_US: Timezone
+      zh_Hans: 时区
+    human_description:
+      en_US: Optional IANA timezone such as Europe/Madrid, used when the scheduled time has no offset.
+      zh_Hans: 可选的 IANA 时区，例如 Asia/Shanghai，用于没有时区偏移的计划时间。
+    llm_description: Optional IANA timezone (e.g. America/New_York) used to read a scheduled_for value that has no Z or offset.
+    form: llm
+  - name: media_urls
+    type: string
+    required: false
+    label:
+      en_US: Media URLs
+      zh_Hans: 媒体 URL
+    human_description:
+      en_US: Optional comma-separated public HTTPS URLs of images or videos to attach.
+      zh_Hans: 可选，要附加的图片或视频的公开 HTTPS URL，逗号分隔。
+    llm_description: Optional comma-separated list of publicly reachable HTTPS URLs of images or videos to attach. The media type is inferred from the file extension.
+    form: llm
+  - name: profile_id
+    type: string
+    required: false
+    label:
+      en_US: Profile ID
+      zh_Hans: Profile ID
+    human_description:
+      en_US: Profile whose queue is used when mode is Add to queue. Defaults to the profile of the first account.
+      zh_Hans: 加入队列时使用的 profile。默认使用第一个账号所属的 profile。
+    llm_description: Zernio profile ID whose queue to use when mode is queue. Defaults to the profile of the first account.
+    form: llm
+  - name: title
+    type: string
+    required: false
+    label:
+      en_US: Title
+      zh_Hans: 标题
+    human_description:
+      en_US: Optional internal title shown in the Zernio dashboard.
+      zh_Hans: 可选，在 Zernio 控制台中显示的内部标题。
+    llm_description: Optional internal title stored on the post for reference.
+    form: llm
+extra:
+  python:
+    source: tools/create_post.py
