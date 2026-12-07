@@ -7,8 +7,8 @@ from typing import Any
 
 import requests
 
-BASE_URL = "https://zernio.com/api"
-USER_AGENT = "zernio-dify-plugin/0.1.0"
+BASE_URL = "https://api.zernio.com/v2"
+USER_AGENT = "zernio-dify-plugin/0.2.0"
 DEFAULT_TIMEOUT = 60
 
 
@@ -37,6 +37,17 @@ def split_list(value: Any) -> list[str]:
 
 def drop_none(params: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in params.items() if v is not None and v != ""}
+
+
+def error_message(response: requests.Response) -> str:
+    try:
+        error = response.json().get("error")
+    except (ValueError, AttributeError):
+        return response.reason
+    if not isinstance(error, dict):
+        return str(error or response.reason)
+    message = error.get("message") or response.reason
+    return f"{error['code']}: {message}" if error.get("code") else message
 
 
 class ZernioClient:
@@ -78,15 +89,7 @@ class ZernioClient:
             raise ZernioAPIError(f"Could not reach the Zernio API: {exc.__class__.__name__}") from None
 
         if response.status_code >= 400:
-            message = response.reason
-            try:
-                body = response.json()
-                message = body.get("error") or body.get("message") or message
-                if isinstance(message, dict):
-                    message = message.get("message") or str(message)
-            except ValueError:
-                pass
-            raise ZernioAPIError(f"Zernio API error {response.status_code}: {message}", response.status_code)
+            raise ZernioAPIError(f"Zernio API error {response.status_code}: {error_message(response)}", response.status_code)
 
         if not response.content:
             return {}
@@ -101,6 +104,17 @@ class ZernioClient:
     def post(self, path: str, body: dict[str, Any], **params: Any) -> Any:
         return self.request("POST", path, params=params, json=body, idempotent=True)
 
+    def list_all(self, path: str, max_pages: int = 10, **params: Any) -> list[Any]:
+        rows: list[Any] = []
+        cursor = None
+        for _ in range(max_pages):
+            page = self.get(path, limit=100, cursor=cursor, **params)
+            rows.extend(page.get("data", []))
+            cursor = (page.get("pagination") or {}).get("nextCursor")
+            if not cursor:
+                break
+        return rows
+
 
 def client_from_credentials(credentials: dict[str, Any]) -> ZernioClient:
     return ZernioClient(credentials.get("api_key", ""))
@@ -112,3 +126,10 @@ def to_limit(value: Any, default: int, maximum: int) -> int:
     except (TypeError, ValueError):
         return default
     return max(1, min(number, maximum))
+
+
+def only_profile_id(client: ZernioClient, several_profiles_message: str) -> str:
+    profiles = client.get("/profiles", limit=2).get("data", [])
+    if len(profiles) != 1:
+        raise ValueError(several_profiles_message)
+    return profiles[0]["id"]

@@ -1,6 +1,5 @@
 from collections.abc import Generator
 from typing import Any
-from urllib.parse import quote
 
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
@@ -16,10 +15,10 @@ class ListCommentsTool(Tool):
             raise ValueError("post_id and account_id are required.")
         client = client_from_credentials(self.runtime.credentials)
         result = client.get(
-            f"/v1/inbox/comments/{quote(post_id, safe='')}",
+            "/comments",
+            postId=post_id,
             accountId=account_id,
-            commentId=clean(tool_parameters.get("comment_id")),
+            parentCommentId=clean(tool_parameters.get("comment_id")),
             limit=to_limit(tool_parameters.get("limit"), 25, 100),
-            view="summary",
         )
         yield self.create_json_message(result)

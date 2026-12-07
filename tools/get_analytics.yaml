@@ -8,7 +8,7 @@ description:
   human:
     en_US: Get impressions, reach, likes, comments, shares, views and engagement for posts or a single post.
     zh_Hans: 获取帖子或单个帖子的曝光、触达、点赞、评论、分享、播放和互动数据。
-  llm: Get post analytics (impressions, reach, likes, comments, shares, saves, clicks, views, engagement rate) across connected accounts, or for one post. Filter by platform, account and date range and sort by a metric. Includes an overview with post totals.
+  llm: Get post analytics (impressions, reach, likes, comments, shares, saves, clicks, views, engagement rate) for one post, one account or one profile. Without post_id, account_id or profile_id it uses the key's only profile. Filter by date range (and platform with a profile) and sort by a metric.
 parameters:
   - name: post_id
     type: string
@@ -28,9 +28,9 @@ parameters:
       en_US: Platform
       zh_Hans: 平台
     human_description:
-      en_US: Optional platform or comma-separated platforms.
-      zh_Hans: 可选的平台，多个用逗号分隔。
-    llm_description: Optional platform filter, one platform or a comma-separated list (e.g. instagram,tiktok).
+      en_US: Optional platform, with a profile.
+      zh_Hans: 可选的平台，配合 Profile 使用。
+    llm_description: Optional single platform filter (e.g. instagram), applied when the analytics are for a profile.
     form: llm
   - name: account_id
     type: string
@@ -42,6 +42,17 @@ parameters:
       en_US: Optional Zernio account ID.
       zh_Hans: 可选的 Zernio 账号 ID。
     llm_description: Optional Zernio account ID.
+    form: llm
+  - name: profile_id
+    type: string
+    required: false
+    label:
+      en_US: Profile ID
+      zh_Hans: Profile ID
+    human_description:
+      en_US: Optional Zernio profile ID.
+      zh_Hans: 可选的 Zernio Profile ID。
+    llm_description: Optional Zernio profile ID. Needed when no post_id or account_id is given and the API key reaches several profiles.
     form: llm
   - name: from_date
     type: string

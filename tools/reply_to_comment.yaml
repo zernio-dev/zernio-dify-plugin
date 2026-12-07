@@ -52,7 +52,7 @@ parameters:
     human_description:
       en_US: Optional comment ID to reply to. Leave empty to comment on the post.
       zh_Hans: 可选，要回复的评论 ID。留空则直接评论帖子。
-    llm_description: Optional id of the comment to reply to. Leave empty to add a top-level comment on the post.
+    llm_description: Optional id of the comment to reply to, as List Comments returns it (its id or its platformCommentId). Leave empty to add a top-level comment on the post.
     form: llm
 extra:
   python:

@@ -8,7 +8,7 @@ description:
   human:
     en_US: List the social, messaging and ads accounts connected to Zernio, with the account IDs needed to post or reply.
     zh_Hans: 列出连接到 Zernio 的社交、消息和广告账号，以及发帖或回复所需的账号 ID。
-  llm: List the accounts connected to Zernio (Instagram, TikTok, X, LinkedIn, Facebook, YouTube, Threads, Bluesky, Pinterest, Reddit, WhatsApp, Telegram, ad accounts and more). Returns each account's _id, platform, username and profile. Call this first to get the accountId values that Create Post, Send Message and Reply to Comment need.
+  llm: List the accounts connected to Zernio (Instagram, TikTok, X, LinkedIn, Facebook, YouTube, Threads, Bluesky, Pinterest, Reddit, WhatsApp, Telegram, ad accounts and more). Returns each account's id, platform, username, profileId and status. Call this first to get the accountId values that Create Post, Send Message and Reply to Comment need.
 parameters:
   - name: platform
     type: string

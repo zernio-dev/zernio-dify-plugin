@@ -1,7 +1,7 @@
 # Zernio
 
 **Author:** [Zernio](https://zernio.com)
-**Version:** 0.1.0
+**Version:** 0.2.0
 **Type:** Tool plugin
 **Source:** https://github.com/zernio-dev/zernio-dify-plugin
 **Contact:** support@zernio.com
@@ -16,7 +16,7 @@ This plugin lets Dify agents, chatflows and workflows publish and schedule posts
 |---|---|
 | List Accounts | Lists connected accounts with the account IDs the other tools need |
 | Create Post | Publishes now, schedules, adds to the queue or saves a draft, for one or more accounts, with optional media URLs |
-| List Posts | Lists Zernio posts by status, platform, account, date or text |
+| List Posts | Lists Zernio posts by status, account or date |
 | Get Post Analytics | Impressions, reach, likes, comments, shares, views and engagement per post |
 | List Inbox Conversations | DM conversations across Instagram, Facebook, X, WhatsApp, Telegram, Bluesky, Reddit and more |
 | List Messages | Latest messages of one conversation |
@@ -31,7 +31,7 @@ This plugin lets Dify agents, chatflows and workflows publish and schedule posts
 2. Create an API key at [zernio.com/dashboard/api-keys](https://zernio.com/dashboard/api-keys).
 3. In Dify, install the Zernio plugin from the Marketplace, open **Tools > Zernio > Authorize**, and paste the API key.
 
-The plugin only needs outbound HTTPS access to `https://zernio.com/api`. It works on Dify Cloud and on self-hosted Dify (1.0.0 or later).
+The plugin only needs outbound HTTPS access to the Zernio API v2 at `https://api.zernio.com/v2`. It works on Dify Cloud and on self-hosted Dify (1.0.0 or later).
 
 ## Usage
 
@@ -46,6 +46,6 @@ Media must be publicly reachable HTTPS URLs. Each Zernio plan has its own postin
 ## Links
 
 - API reference: https://docs.zernio.com
-- Hosted MCP server (for MCP clients): https://mcp.zernio.com/mcp
+- Hosted MCP server (for MCP clients): https://mcp.zernio.com/v2/mcp
 - Privacy policy: https://zernio.com/privacy-policy
 - Support: support@zernio.com

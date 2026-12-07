@@ -1,10 +1,20 @@
 from collections.abc import Generator
 from typing import Any
+from urllib.parse import quote
 
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from zernio_client import ZernioAPIError, clean, client_from_credentials, split_list
+from zernio_client import ZernioAPIError, ZernioClient, clean, client_from_credentials, only_profile_id, split_list
+
+
+def find_account(client: ZernioClient, account_id: str) -> dict[str, Any]:
+    try:
+        return client.get(f"/accounts/{quote(account_id, safe='')}")
+    except ZernioAPIError as exc:
+        if exc.status_code in (400, 404):
+            raise ZernioAPIError(f"Account {account_id} was not found. Use List Accounts to get valid IDs.", 404) from None
+        raise
 
 
 class CreatePostTool(Tool):
@@ -26,16 +36,11 @@ class CreatePostTool(Tool):
 
         platforms = []
         first_profile = None
-        if account_ids:
-            accounts = {a.get("_id"): a for a in client.get("/v1/accounts").get("accounts", [])}
-            for account_id in account_ids:
-                account = accounts.get(account_id)
-                if not account:
-                    raise ZernioAPIError(f"Account {account_id} was not found. Use List Accounts to get valid IDs.", 404)
-                platforms.append({"platform": account.get("platform"), "accountId": account_id})
-                if first_profile is None:
-                    profile = account.get("profileId")
-                    first_profile = profile.get("_id") if isinstance(profile, dict) else profile
+        for account_id in account_ids:
+            account = find_account(client, account_id)
+            platforms.append({"platform": account.get("platform"), "accountId": account_id})
+            if first_profile is None:
+                first_profile = account.get("profileId")
 
         body: dict[str, Any] = {
             "content": content,
@@ -55,9 +60,11 @@ class CreatePostTool(Tool):
             body["queuedFromProfile"] = profile_id or first_profile
         else:
             body["isDraft"] = True
-            if profile_id and not platforms:
-                body["profileId"] = profile_id
+            if not platforms:
+                body["profileId"] = profile_id or only_profile_id(
+                    client, "Pass account_ids or profile_id: this API key reaches several profiles."
+                )
 
         body = {k: v for k, v in body.items() if v is not None}
-        result = client.post("/v1/posts", body)
+        result = client.post("/posts", body)
         yield self.create_json_message(result)

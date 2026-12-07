@@ -21,17 +21,6 @@ parameters:
       zh_Hans: 来自"列出收件箱会话"的会话 id。
     llm_description: The conversation id exactly as returned by List Inbox Conversations.
     form: llm
-  - name: account_id
-    type: string
-    required: false
-    label:
-      en_US: Account ID
-      zh_Hans: 账号 ID
-    human_description:
-      en_US: Optional account ID of the conversation.
-      zh_Hans: 可选，会话所属的账号 ID。
-    llm_description: Optional accountId of the conversation. Usually not needed; pass it if the call asks for it.
-    form: llm
   - name: limit
     type: number
     required: false

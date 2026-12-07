@@ -1,6 +1,6 @@
 # Privacy Policy
 
-This plugin connects Dify to the Zernio API (https://zernio.com/api). It is published by Zernio.
+This plugin connects Dify to the Zernio API (https://api.zernio.com/v2). It is published by Zernio.
 
 ## Data collected by the plugin
 

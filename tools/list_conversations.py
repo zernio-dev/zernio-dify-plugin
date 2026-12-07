@@ -11,7 +11,7 @@ class ListConversationsTool(Tool):
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage]:
         client = client_from_credentials(self.runtime.credentials)
         result = client.get(
-            "/v1/inbox/conversations",
+            "/conversations",
             platform=clean(tool_parameters.get("platform")),
             accountId=clean(tool_parameters.get("account_id")),
             unread="true" if tool_parameters.get("unread_only") else None,
