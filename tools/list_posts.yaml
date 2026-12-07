@@ -6,9 +6,9 @@ identity:
     zh_Hans: 列出帖子
 description:
   human:
-    en_US: List posts created in Zernio, filtered by status, platform, account or date.
-    zh_Hans: 列出在 Zernio 中创建的帖子，可按状态、平台、账号或日期筛选。
-  llm: List posts created through Zernio (drafts, scheduled, published, failed and more), newest scheduled first. Filter by status, platform, account, date range or text. Returns each post's _id, content, status, scheduled time and per-platform results.
+    en_US: List posts created in Zernio, filtered by status, account or date.
+    zh_Hans: 列出在 Zernio 中创建的帖子，可按状态、账号或日期筛选。
+  llm: List posts created through Zernio (drafts, scheduled, published, failed and more), newest scheduled first. Filter by status, account and date range; with account_id and status, from_date and to_date are required and at most 31 days apart. Returns each post's id, content, status, scheduled time and per-platform results, plus pagination.
 parameters:
   - name: status
     type: select
@@ -40,17 +40,6 @@ parameters:
       - value: pending_approval
         label:
           en_US: Pending approval
-  - name: platform
-    type: string
-    required: false
-    label:
-      en_US: Platform
-      zh_Hans: 平台
-    human_description:
-      en_US: Optional platform or comma-separated platforms, e.g. instagram,linkedin.
-      zh_Hans: 可选的平台，多个用逗号分隔，例如 instagram,linkedin。
-    llm_description: Optional platform filter, one platform or a comma-separated list (e.g. instagram,twitter).
-    form: llm
   - name: account_id
     type: string
     required: false
@@ -83,17 +72,6 @@ parameters:
       en_US: Optional end date (YYYY-MM-DD).
       zh_Hans: 可选的结束日期（YYYY-MM-DD）。
     llm_description: Optional inclusive end date, YYYY-MM-DD.
-    form: llm
-  - name: search
-    type: string
-    required: false
-    label:
-      en_US: Search
-      zh_Hans: 搜索
-    human_description:
-      en_US: Optional text to search for in post content.
-      zh_Hans: 可选，在帖子内容中搜索的文字。
-    llm_description: Optional text to search for in post content.
     form: llm
   - name: limit
     type: number

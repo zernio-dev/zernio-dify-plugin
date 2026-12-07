@@ -8,7 +8,7 @@ description:
   human:
     en_US: Publish now, schedule, queue or save as a draft a post to one or more connected social accounts.
     zh_Hans: 向一个或多个已连接的社交账号立即发布、定时发布、加入队列或保存为草稿。
-  llm: Create a social media post in Zernio and publish it now, schedule it for a date, add it to the profile queue, or save it as a draft. Target accounts by their Zernio account IDs (get them from List Accounts). Media must be public HTTPS URLs. Returns the created post with its _id and status.
+  llm: Create a social media post in Zernio and publish it now, schedule it for a date, add it to the profile queue, or save it as a draft. Target accounts by their Zernio account IDs (get them from List Accounts). Media must be public HTTPS URLs. Returns the created post with its id and status, or, when it publishes now, the job that publishes it.
 parameters:
   - name: content
     type: string
@@ -30,7 +30,7 @@ parameters:
     human_description:
       en_US: Comma-separated Zernio account IDs to post to (from List Accounts). Required unless saving a draft.
       zh_Hans: 要发布到的 Zernio 账号 ID，逗号分隔（来自"列出账号"）。保存草稿时可留空。
-    llm_description: Comma-separated Zernio account IDs (the _id values from List Accounts) to post to. The platform of each account is looked up automatically. Required unless mode is draft.
+    llm_description: Comma-separated Zernio account IDs (the id values from List Accounts) to post to. The platform of each account is looked up automatically. Required unless mode is draft.
     form: llm
   - name: mode
     type: select

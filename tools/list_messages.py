@@ -15,9 +15,8 @@ class ListMessagesTool(Tool):
             raise ValueError("conversation_id is required.")
         client = client_from_credentials(self.runtime.credentials)
         result = client.get(
-            f"/v1/inbox/conversations/{quote(conversation_id, safe='')}/messages",
-            accountId=clean(tool_parameters.get("account_id")),
+            f"/conversations/{quote(conversation_id, safe='')}/messages",
             limit=to_limit(tool_parameters.get("limit"), 20, 100),
-            sortOrder="desc",
+            sort="sent-desc",
         )
         yield self.create_json_message(result)
