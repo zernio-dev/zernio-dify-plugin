@@ -101,9 +101,9 @@ parameters:
       en_US: Profile ID
       zh_Hans: Profile ID
     human_description:
-      en_US: Profile whose queue is used when mode is Add to queue. Defaults to the profile of the first account.
+      en_US: Profile whose queue is used when mode is Add to queue, and the profile of a draft saved without accounts. Defaults to the profile of the first account, or the API key's only profile.
       zh_Hans: 加入队列时使用的 profile。默认使用第一个账号所属的 profile。
-    llm_description: Zernio profile ID whose queue to use when mode is queue. Defaults to the profile of the first account.
+    llm_description: Zernio profile ID whose queue to use when mode is queue, and the profile a draft without account_ids is saved to. Defaults to the profile of the first account, or the API key's only profile; required for a draft without account_ids when the key reaches several profiles.
     form: llm
   - name: title
     type: string

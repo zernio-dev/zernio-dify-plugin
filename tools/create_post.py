@@ -5,7 +5,7 @@ from urllib.parse import quote
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from zernio_client import ZernioAPIError, ZernioClient, clean, client_from_credentials, split_list
+from zernio_client import ZernioAPIError, ZernioClient, clean, client_from_credentials, only_profile_id, split_list
 
 
 def find_account(client: ZernioClient, account_id: str) -> dict[str, Any]:
@@ -60,8 +60,10 @@ class CreatePostTool(Tool):
             body["queuedFromProfile"] = profile_id or first_profile
         else:
             body["isDraft"] = True
-            if profile_id and not platforms:
-                body["profileId"] = profile_id
+            if not platforms:
+                body["profileId"] = profile_id or only_profile_id(
+                    client, "Pass account_ids or profile_id: this API key reaches several profiles."
+                )
 
         body = {k: v for k, v in body.items() if v is not None}
         result = client.post("/posts", body)

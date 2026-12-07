@@ -126,3 +126,10 @@ def to_limit(value: Any, default: int, maximum: int) -> int:
     except (TypeError, ValueError):
         return default
     return max(1, min(number, maximum))
+
+
+def only_profile_id(client: ZernioClient, several_profiles_message: str) -> str:
+    profiles = client.get("/profiles", limit=2).get("data", [])
+    if len(profiles) != 1:
+        raise ValueError(several_profiles_message)
+    return profiles[0]["id"]

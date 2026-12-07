@@ -1,3 +1,4 @@
+import re
 from collections.abc import Generator
 from typing import Any
 from urllib.parse import quote
@@ -8,8 +9,11 @@ from dify_plugin.entities.tool import ToolInvokeMessage
 from zernio_client import clean, client_from_credentials
 
 
+LISTING_COMMENT_ID = re.compile(r"^[0-9a-f]{24}:[^:]+:[^:]+$")
+
+
 def listing_comment_id(account_id: str, post_id: str, comment_id: str) -> str:
-    if ":" in comment_id:
+    if LISTING_COMMENT_ID.match(comment_id):
         return comment_id
     return ":".join(quote(part, safe="") for part in (account_id, post_id, comment_id))
 

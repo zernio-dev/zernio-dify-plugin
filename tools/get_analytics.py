@@ -4,7 +4,7 @@ from typing import Any
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from zernio_client import ZernioClient, clean, client_from_credentials, to_limit
+from zernio_client import ZernioClient, clean, client_from_credentials, only_profile_id, to_limit
 
 SORTS = {
     "date": "published-desc",
@@ -18,13 +18,6 @@ SORTS = {
 }
 
 
-def only_profile_id(client: ZernioClient) -> str:
-    profiles = client.get("/profiles", limit=2).get("data", [])
-    if len(profiles) != 1:
-        raise ValueError("Pass post_id, account_id or profile_id: this API key reaches several profiles.")
-    return profiles[0]["id"]
-
-
 def metrics_scope(client: ZernioClient, tool_parameters: dict[str, Any]) -> dict[str, Any]:
     post_id = clean(tool_parameters.get("post_id"))
     if post_id:
@@ -32,7 +25,7 @@ def metrics_scope(client: ZernioClient, tool_parameters: dict[str, Any]) -> dict
     account_id = clean(tool_parameters.get("account_id"))
     if account_id:
         return {"accountId": account_id}
-    profile_id = clean(tool_parameters.get("profile_id")) or only_profile_id(client)
+    profile_id = clean(tool_parameters.get("profile_id")) or only_profile_id(client, "Pass post_id, account_id or profile_id: this API key reaches several profiles.")
     return {"profileId": profile_id, "platform": clean(tool_parameters.get("platform"))}
 
 
